@@ -9,17 +9,17 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Authentication & Accounts
 
-- [ ] **AUTH-01**: Coach can create member accounts with email and password
-- [ ] **AUTH-02**: Coach can reset any member's password from the admin panel
-- [ ] **AUTH-03**: Coach can deactivate a member account (soft disable, not delete)
-- [ ] **AUTH-04**: Coach can change a member's role (coach / captain / member)
+- [x] **AUTH-01**: Coach can create member accounts with email and password
+- [x] **AUTH-02**: Coach can reset any member's password from the admin panel
+- [x] **AUTH-03**: Coach can deactivate a member account (soft disable, not delete)
+- [x] **AUTH-04**: Coach can change a member's role (coach / captain / member)
 - [x] **AUTH-05**: User session persists across browser refresh
 - [x] **AUTH-06**: Role-based permissions enforced server-side (not just hidden in UI)
 
 ### Roster & Team Management
 
-- [ ] **ROST-01**: Coach and captains can view the full team roster with roles and assigned events
-- [ ] **ROST-02**: Members can view the team roster (read-only)
+- [x] **ROST-01**: Coach and captains can view the full team roster with roles and assigned events
+- [x] **ROST-02**: Members can view the team roster (read-only)
 
 ### Events
 

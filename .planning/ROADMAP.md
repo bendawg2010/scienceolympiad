@@ -32,9 +32,9 @@ Decimal phases appear between their surrounding integers in numeric order.
 **Plans**: 3 plans
 
 Plans:
-- [ ] 01-01-PLAN.md — Supabase database schema, RLS policies, Drizzle TypeScript definitions
-- [ ] 01-02-PLAN.md — Next.js scaffolding, Supabase client hierarchy, permissions matrix, login flow
-- [ ] 01-03-PLAN.md — Coach admin panel, member lifecycle Server Actions, team roster view
+- [x] 01-01-PLAN.md — Supabase database schema, RLS policies, Drizzle TypeScript definitions
+- [x] 01-02-PLAN.md — Next.js scaffolding, Supabase client hierarchy, permissions matrix, login flow
+- [x] 01-03-PLAN.md — Coach admin panel, member lifecycle Server Actions, team roster view
 
 ### Phase 2: Core Loop
 **Goal**: Members can log their preparation activity against assigned events and the whole team can see each other's work
@@ -90,7 +90,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Foundation | 2/3 | In Progress|  |
+| 1. Foundation | 3/3 | Awaiting Checkpoint | 2026-03-05 |
 | 2. Core Loop | 0/3 | Not started | - |
 | 3. Coach's View | 0/3 | Not started | - |
 | 4. Engagement | 0/2 | Not started | - |
