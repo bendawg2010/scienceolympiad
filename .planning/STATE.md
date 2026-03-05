@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: planning
-stopped_at: Phase 1 context gathered
-last_updated: "2026-03-05T11:12:02.335Z"
+stopped_at: Completed 01-foundation/01-01-PLAN.md
+last_updated: "2026-03-05T13:04:43.417Z"
 last_activity: 2026-03-04 — Roadmap created
 progress:
   total_phases: 4
   completed_phases: 0
-  total_plans: 0
-  completed_plans: 0
+  total_plans: 3
+  completed_plans: 1
   percent: 0
 ---
 
@@ -50,6 +50,7 @@ Progress: [░░░░░░░░░░] 0%
 - Trend: -
 
 *Updated after each plan completion*
+| Phase 01-foundation P01 | 2 | 2 tasks | 5 files |
 
 ## Accumulated Context
 
@@ -61,6 +62,8 @@ Recent decisions affecting current work:
 - Schema-first: All tables need UUID PKs, season_id FK, and archived_at soft-delete from migration 1 — retrofitting is expensive
 - Leaderboard deferred to Phase 4: Needs team culture validation; visibility controls must be designed before any ranking UI is built
 - Events as UUID foreign keys: Event names must never be stored directly on log/assignment records — always reference the events table
+- [Phase 01-foundation]: profiles INSERT restricted to service_role only — coach uses admin client to bypass RLS for member creation
+- [Phase 01-foundation]: Trigger creates profile as member role by default — coach must be manually promoted in Supabase dashboard
 
 ### Pending Todos
 
@@ -73,6 +76,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-05T11:12:02.328Z
-Stopped at: Phase 1 context gathered
-Resume file: .planning/phases/01-foundation/01-CONTEXT.md
+Last session: 2026-03-05T13:04:43.415Z
+Stopped at: Completed 01-foundation/01-01-PLAN.md
+Resume file: None

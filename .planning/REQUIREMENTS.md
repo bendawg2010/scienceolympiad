@@ -13,8 +13,8 @@ Requirements for initial release. Each maps to roadmap phases.
 - [ ] **AUTH-02**: Coach can reset any member's password from the admin panel
 - [ ] **AUTH-03**: Coach can deactivate a member account (soft disable, not delete)
 - [ ] **AUTH-04**: Coach can change a member's role (coach / captain / member)
-- [ ] **AUTH-05**: User session persists across browser refresh
-- [ ] **AUTH-06**: Role-based permissions enforced server-side (not just hidden in UI)
+- [x] **AUTH-05**: User session persists across browser refresh
+- [x] **AUTH-06**: Role-based permissions enforced server-side (not just hidden in UI)
 
 ### Roster & Team Management
 
@@ -107,8 +107,8 @@ Which phases cover which requirements. Updated during roadmap creation.
 | AUTH-02 | Phase 1 | Pending |
 | AUTH-03 | Phase 1 | Pending |
 | AUTH-04 | Phase 1 | Pending |
-| AUTH-05 | Phase 1 | Pending |
-| AUTH-06 | Phase 1 | Pending |
+| AUTH-05 | Phase 1 | Complete |
+| AUTH-06 | Phase 1 | Complete |
 | ROST-01 | Phase 1 | Pending |
 | ROST-02 | Phase 1 | Pending |
 | EVNT-01 | Phase 2 | Pending |
