@@ -29,12 +29,12 @@ Decimal phases appear between their surrounding integers in numeric order.
   3. A logged-in user stays authenticated across browser refresh and new tabs
   4. A member cannot access coach-only actions (e.g., account creation) by calling the API directly — server-side enforcement blocks it
   5. Coach and captains see the full team roster with roles; members see the same roster read-only
-**Plans**: TBD
+**Plans**: 3 plans
 
 Plans:
-- [ ] 01-01: Supabase project setup, schema migrations (all tables with UUID PKs, season_id FK, archived_at soft-delete), and RLS policies
-- [ ] 01-02: Next.js project scaffolding, auth middleware, centralized permissions matrix, and session handling
-- [ ] 01-03: Coach admin panel — create account, reset password, deactivate, change role; team roster view
+- [ ] 01-01-PLAN.md — Supabase database schema, RLS policies, Drizzle TypeScript definitions
+- [ ] 01-02-PLAN.md — Next.js scaffolding, Supabase client hierarchy, permissions matrix, login flow
+- [ ] 01-03-PLAN.md — Coach admin panel, member lifecycle Server Actions, team roster view
 
 ### Phase 2: Core Loop
 **Goal**: Members can log their preparation activity against assigned events and the whole team can see each other's work
