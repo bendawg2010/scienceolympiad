@@ -1,4 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
+import { createMember, resetMemberPassword, deactivateMember, changeMemberRole } from '@/server/actions/members'
 
 // Mock next/cache to avoid Next.js runtime requirement in tests
 vi.mock('next/cache', () => ({
@@ -63,12 +64,6 @@ function setCallerRole(role: 'coach' | 'captain' | 'member') {
     }
   })
 }
-
-// -------------------------
-// Import actions after mocks are registered
-// -------------------------
-const { createMember, resetMemberPassword, deactivateMember, changeMemberRole } =
-  await import('@/server/actions/members')
 
 beforeEach(() => {
   vi.clearAllMocks()
