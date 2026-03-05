@@ -1,0 +1,57 @@
+# Next.js
+.next/
+out/
+build/
+
+# Node
+node_modules/
+npm-debug.log*
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# OS
+.DS_Store
+.CFUserTextEncoding
+.Trash/
+.zsh_history
+.zsh_sessions/
+.bash_history
+.zshrc
+
+# IDE
+.vscode/
+.idea/
+
+# System
+Applications/
+Desktop/
+Documents/
+Downloads/
+Library/
+Movies/
+Music/
+Pictures/
+Public/
+
+# Misc
+.android/
+.arduino-create/
+.arduinoIDE/
+.claude.json
+.claude.json.backup
+.claude/
+.config/
+.cups/
+.local/
+.mcode/
+.n8n-mcp/
+.npm/
+.ssh/
+Arduino-learning-app/
+mblock/
+mblock-avr/
+mlink/
+mlink1/
