@@ -1,11 +1,9 @@
 import Link from 'next/link'
-import Image from 'next/image'
 import { redirect } from 'next/navigation'
 import { createClient } from '@/lib/supabase/server'
 import { can } from '@/lib/permissions'
 import type { Role } from '@/lib/permissions'
 import { logout } from '@/server/actions/auth'
-import { Button } from '@/components/ui/button'
 
 async function getUserProfile() {
   const supabase = await createClient()
@@ -44,25 +42,21 @@ export default async function ProtectedLayout({
   const isCoach = can(role, 'members:create')
 
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="min-h-screen flex flex-col bg-zinc-50">
       {/* Navigation header */}
-      <header className="border-b border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-950">
+      <header className="bg-[#1B5E20] shadow-md sticky top-0 z-30">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-14">
             {/* Logo and app name */}
             <div className="flex items-center gap-3">
-              <Image
-                src="/behs-logo.svg"
-                alt="BEHS"
-                width={32}
-                height={32}
-                className="h-8 w-8"
-              />
-              <span className="font-semibold text-sm text-zinc-900 dark:text-zinc-50 hidden sm:inline">
-                Science Olympiad Team Manager
+              <div className="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center text-white font-bold text-sm flex-shrink-0">
+                BE
+              </div>
+              <span className="font-semibold text-white hidden sm:inline text-sm tracking-wide">
+                Science Olympiad
               </span>
-              <span className="font-semibold text-sm text-zinc-900 dark:text-zinc-50 sm:hidden">
-                SO Team Manager
+              <span className="font-semibold text-white sm:hidden text-sm">
+                SO Team
               </span>
             </div>
 
@@ -70,28 +64,31 @@ export default async function ProtectedLayout({
             <nav className="flex items-center gap-1">
               <Link
                 href="/dashboard"
-                className="px-3 py-2 text-sm font-medium text-zinc-600 rounded-md hover:text-zinc-900 hover:bg-zinc-100 dark:text-zinc-400 dark:hover:text-zinc-50 dark:hover:bg-zinc-800 transition-colors"
+                className="px-3 py-1.5 text-sm font-medium text-white/80 rounded-md hover:text-white hover:bg-white/15 transition-colors cursor-pointer"
               >
                 Dashboard
               </Link>
               <Link
                 href="/roster"
-                className="px-3 py-2 text-sm font-medium text-zinc-600 rounded-md hover:text-zinc-900 hover:bg-zinc-100 dark:text-zinc-400 dark:hover:text-zinc-50 dark:hover:bg-zinc-800 transition-colors"
+                className="px-3 py-1.5 text-sm font-medium text-white/80 rounded-md hover:text-white hover:bg-white/15 transition-colors cursor-pointer"
               >
                 Roster
               </Link>
               {isCoach && (
                 <Link
                   href="/admin"
-                  className="px-3 py-2 text-sm font-medium text-zinc-600 rounded-md hover:text-zinc-900 hover:bg-zinc-100 dark:text-zinc-400 dark:hover:text-zinc-50 dark:hover:bg-zinc-800 transition-colors"
+                  className="px-3 py-1.5 text-sm font-medium text-white/80 rounded-md hover:text-white hover:bg-white/15 transition-colors cursor-pointer"
                 >
                   Admin
                 </Link>
               )}
               <form action={logout}>
-                <Button type="submit" variant="ghost" size="sm" className="text-zinc-500">
+                <button
+                  type="submit"
+                  className="ml-1 px-3 py-1.5 text-sm font-medium text-white/60 rounded-md hover:text-white hover:bg-white/15 transition-colors cursor-pointer"
+                >
                   Sign out
-                </Button>
+                </button>
               </form>
             </nav>
           </div>

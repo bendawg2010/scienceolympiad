@@ -105,9 +105,9 @@ export function MemberTable({ members, showActions }: MemberTableProps) {
   if (members.length === 0) {
     return (
       <div className="text-center py-12">
-        <p className="text-muted-foreground text-sm">No members yet.</p>
+        <p className="text-zinc-400 text-sm">No members yet.</p>
         {showActions && (
-          <Link href="/admin/members/new" className="text-sm text-blue-600 hover:underline mt-2 inline-block">
+          <Link href="/admin/members/new" className="text-sm text-[#1B5E20] hover:underline mt-2 inline-block cursor-pointer">
             Add the first member
           </Link>
         )}
@@ -131,45 +131,48 @@ export function MemberTable({ members, showActions }: MemberTableProps) {
           {members.map((member) => (
             <TableRow
               key={member.id}
-              className={member.archivedAt ? 'opacity-50' : ''}
+              className={`hover:bg-zinc-50 transition-colors${member.archivedAt ? ' opacity-50' : ''}`}
             >
-              <TableCell className="font-medium">{member.fullName}</TableCell>
-              <TableCell>
+              <TableCell className="font-semibold text-zinc-900 py-3">{member.fullName}</TableCell>
+              <TableCell className="py-3">
                 <RoleBadge role={member.role} />
               </TableCell>
-              <TableCell className="hidden sm:table-cell text-zinc-500 text-xs">
+              <TableCell className="hidden sm:table-cell text-zinc-400 text-xs py-3">
                 {format(new Date(member.createdAt), 'MMM d, yyyy')}
               </TableCell>
-              <TableCell className="hidden sm:table-cell">
+              <TableCell className="hidden sm:table-cell py-3">
                 {member.archivedAt ? (
                   <Badge variant="destructive">Deactivated</Badge>
                 ) : (
-                  <Badge variant="secondary">Active</Badge>
+                  <span className="inline-flex items-center gap-1 text-xs text-[#1B5E20] font-medium">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#43A047] inline-block" />
+                    Active
+                  </span>
                 )}
               </TableCell>
               {showActions && (
-                <TableCell>
+                <TableCell className="py-3">
                   <DropdownMenu>
                     <DropdownMenuTrigger asChild>
-                      <Button variant="ghost" size="icon">
+                      <Button variant="ghost" size="icon" className="cursor-pointer hover:bg-zinc-100">
                         <MoreHorizontal className="h-4 w-4" />
                         <span className="sr-only">Actions for {member.fullName}</span>
                       </Button>
                     </DropdownMenuTrigger>
-                    <DropdownMenuContent align="end">
-                      <DropdownMenuLabel>Actions</DropdownMenuLabel>
+                    <DropdownMenuContent align="end" className="rounded-xl">
+                      <DropdownMenuLabel className="text-xs text-zinc-500">Actions</DropdownMenuLabel>
                       <DropdownMenuSeparator />
-                      <DropdownMenuItem asChild>
+                      <DropdownMenuItem asChild className="cursor-pointer">
                         <Link href={`/admin/members/${member.id}`}>Edit Member</Link>
                       </DropdownMenuItem>
-                      <DropdownMenuItem asChild>
+                      <DropdownMenuItem asChild className="cursor-pointer">
                         <Link href={`/admin/members/${member.id}#reset-password`}>
                           Reset Password
                         </Link>
                       </DropdownMenuItem>
                       <DropdownMenuSeparator />
                       <DropdownMenuItem
-                        className="text-red-600 focus:text-red-600"
+                        className="text-red-600 focus:text-red-600 cursor-pointer"
                         onClick={() => setDeactivateTarget(member)}
                         disabled={!!member.archivedAt}
                       >

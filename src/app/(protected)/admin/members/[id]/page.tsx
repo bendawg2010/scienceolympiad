@@ -49,14 +49,14 @@ export default async function EditMemberPage({ params }: PageProps) {
   return (
     <div className="max-w-2xl mx-auto space-y-6">
       {/* Breadcrumb */}
-      <nav className="text-sm text-zinc-500">
-        <Link href="/admin" className="hover:text-zinc-900">Admin</Link>
-        {' / '}
-        <span>{member.full_name}</span>
+      <nav className="text-sm text-zinc-500 flex items-center gap-1.5">
+        <Link href="/admin" className="hover:text-[#1B5E20] transition-colors cursor-pointer">Admin</Link>
+        <span>/</span>
+        <span className="text-zinc-900 font-medium">{member.full_name}</span>
       </nav>
 
-      <div className="flex items-center gap-3">
-        <h1 className="text-2xl font-semibold">{member.full_name}</h1>
+      <div className="flex items-center gap-3 flex-wrap">
+        <h1 className="text-2xl font-bold text-zinc-900">{member.full_name}</h1>
         {memberRole === 'coach' && <Badge variant="blue">Coach</Badge>}
         {memberRole === 'captain' && <Badge variant="amber">Captain</Badge>}
         {memberRole === 'member' && <Badge variant="slate">Member</Badge>}
@@ -64,15 +64,15 @@ export default async function EditMemberPage({ params }: PageProps) {
       </div>
 
       {/* Reset Password */}
-      <Card id="reset-password">
-        <CardHeader>
-          <CardTitle className="text-base">Reset Password</CardTitle>
+      <Card id="reset-password" className="rounded-xl border-zinc-200 shadow-sm">
+        <CardHeader className="bg-zinc-50 border-b border-zinc-200 px-6 py-4">
+          <CardTitle className="text-sm font-semibold text-zinc-700 uppercase tracking-wide">Reset Password</CardTitle>
         </CardHeader>
-        <CardContent>
+        <CardContent className="p-6">
           <form action={resetMemberPassword} className="space-y-4">
             <input type="hidden" name="memberId" value={member.id} />
-            <div className="space-y-2">
-              <Label htmlFor="newPassword">New Password</Label>
+            <div className="space-y-1.5">
+              <Label htmlFor="newPassword" className="text-sm font-medium text-zinc-700">New Password</Label>
               <Input
                 id="newPassword"
                 name="newPassword"
@@ -80,6 +80,7 @@ export default async function EditMemberPage({ params }: PageProps) {
                 placeholder="Minimum 8 characters"
                 minLength={8}
                 required
+                className="h-10 border-zinc-200 focus-visible:ring-[#1B5E20]"
               />
             </div>
             <Button type="submit">Reset Password</Button>
@@ -88,15 +89,15 @@ export default async function EditMemberPage({ params }: PageProps) {
       </Card>
 
       {/* Change Role */}
-      <Card>
-        <CardHeader>
-          <CardTitle className="text-base">Change Role</CardTitle>
+      <Card className="rounded-xl border-zinc-200 shadow-sm">
+        <CardHeader className="bg-zinc-50 border-b border-zinc-200 px-6 py-4">
+          <CardTitle className="text-sm font-semibold text-zinc-700 uppercase tracking-wide">Change Role</CardTitle>
         </CardHeader>
-        <CardContent>
+        <CardContent className="p-6">
           <form action={changeMemberRole} className="space-y-4">
             <input type="hidden" name="memberId" value={member.id} />
-            <div className="space-y-2">
-              <Label>Role</Label>
+            <div className="space-y-1.5">
+              <Label className="text-sm font-medium text-zinc-700">Role</Label>
               <RoleSelector name="newRole" value={memberRole} />
             </div>
             <Button type="submit">Save Role</Button>
@@ -105,12 +106,12 @@ export default async function EditMemberPage({ params }: PageProps) {
       </Card>
 
       {/* Deactivate Account — Danger Zone */}
-      <Card className="border-red-200 dark:border-red-900">
-        <CardHeader>
-          <CardTitle className="text-base text-red-600">Danger Zone</CardTitle>
+      <Card className="rounded-xl border-red-200 shadow-sm">
+        <CardHeader className="bg-red-50 border-b border-red-200 px-6 py-4">
+          <CardTitle className="text-sm font-semibold text-red-700 uppercase tracking-wide">Danger Zone</CardTitle>
         </CardHeader>
-        <CardContent className="space-y-3">
-          <p className="text-sm text-zinc-600 dark:text-zinc-400">
+        <CardContent className="p-6 space-y-3">
+          <p className="text-sm text-zinc-600">
             Deactivating this account will prevent {member.full_name} from logging in.
           </p>
           {member.archived_at ? (

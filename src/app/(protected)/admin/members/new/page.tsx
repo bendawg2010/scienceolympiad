@@ -51,54 +51,58 @@ export default function CreateMemberPage() {
   return (
     <div className="max-w-lg mx-auto space-y-6">
       {/* Breadcrumb */}
-      <nav className="text-sm text-zinc-500">
-        <Link href="/admin" className="hover:text-zinc-900">Admin</Link>
-        {' / '}
-        <span>Create Member</span>
+      <nav className="text-sm text-zinc-500 flex items-center gap-1.5">
+        <Link href="/admin" className="hover:text-[#1B5E20] transition-colors cursor-pointer">Admin</Link>
+        <span>/</span>
+        <span className="text-zinc-900 font-medium">Create Member</span>
       </nav>
 
-      <Card>
-        <CardHeader>
-          <CardTitle>Create Member Account</CardTitle>
+      <Card className="rounded-xl border-zinc-200 shadow-sm">
+        <CardHeader className="bg-zinc-50 border-b border-zinc-200 px-6 py-4">
+          <CardTitle className="text-base font-semibold text-zinc-900">Create Member Account</CardTitle>
         </CardHeader>
-        <CardContent>
+        <CardContent className="p-6">
           <form onSubmit={handleSubmit} className="space-y-4">
-            <div className="space-y-2">
-              <Label htmlFor="fullName">Full Name</Label>
+            <div className="space-y-1.5">
+              <Label htmlFor="fullName" className="text-sm font-medium text-zinc-700">Full Name</Label>
               <Input
                 id="fullName"
                 name="fullName"
                 placeholder="Jane Smith"
                 required
                 minLength={2}
+                className="h-10 border-zinc-200 focus-visible:ring-[#1B5E20]"
               />
             </div>
 
-            <div className="space-y-2">
-              <Label htmlFor="email">Email Address</Label>
+            <div className="space-y-1.5">
+              <Label htmlFor="email" className="text-sm font-medium text-zinc-700">Email Address</Label>
               <Input
                 id="email"
                 name="email"
                 type="email"
                 placeholder="jane@example.com"
                 required
+                className="h-10 border-zinc-200 focus-visible:ring-[#1B5E20]"
               />
             </div>
 
-            <div className="space-y-2">
-              <Label htmlFor="role">Role</Label>
+            <div className="space-y-1.5">
+              <Label htmlFor="role" className="text-sm font-medium text-zinc-700">Role</Label>
               <RoleSelector name="role" defaultValue="member" />
             </div>
 
             {error && (
-              <p className="text-sm text-red-600">{error}</p>
+              <div className="bg-red-50 border border-red-200 rounded-lg px-3 py-2">
+                <p className="text-sm text-red-700">{error}</p>
+              </div>
             )}
 
             <div className="flex gap-3 pt-2">
               <Button type="submit" disabled={pending}>
                 {pending ? 'Creating...' : 'Create Account'}
               </Button>
-              <Button variant="outline" asChild>
+              <Button variant="outline" asChild className="cursor-pointer">
                 <Link href="/admin">Cancel</Link>
               </Button>
             </div>
@@ -108,7 +112,7 @@ export default function CreateMemberPage() {
 
       {/* Temp password dialog */}
       <Dialog open={!!createdInfo} onOpenChange={(open) => !open && setCreatedInfo(null)}>
-        <DialogContent>
+        <DialogContent className="rounded-xl">
           <DialogHeader>
             <DialogTitle>Account Created</DialogTitle>
             <DialogDescription>
@@ -116,14 +120,14 @@ export default function CreateMemberPage() {
             </DialogDescription>
           </DialogHeader>
           <div className="space-y-4">
-            <div className="bg-zinc-50 rounded-md p-4 border border-zinc-200">
-              <p className="text-xs text-zinc-500 mb-1">Temporary password</p>
-              <p className="font-mono text-lg font-semibold tracking-wider">
+            <div className="bg-[#E8F5E9] rounded-lg p-4 border border-[#A5D6A7]">
+              <p className="text-xs font-medium text-[#1B5E20] mb-1">Temporary password</p>
+              <p className="font-mono text-lg font-bold tracking-wider text-[#1B5E20]">
                 {createdInfo?.tempPassword}
               </p>
             </div>
             <div className="flex gap-3">
-              <Button onClick={copyPassword} variant="outline" className="flex-1">
+              <Button onClick={copyPassword} variant="outline" className="flex-1 cursor-pointer">
                 {copied ? 'Copied!' : 'Copy Password'}
               </Button>
               <Button asChild className="flex-1">

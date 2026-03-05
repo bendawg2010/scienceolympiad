@@ -54,8 +54,8 @@ export default async function AdminPage() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-semibold">Member Management</h1>
-          <p className="text-sm text-zinc-500 mt-1">
+          <h1 className="text-2xl font-bold text-zinc-900">Member Management</h1>
+          <p className="text-sm text-zinc-500 mt-0.5">
             {activeCount} active member{activeCount !== 1 ? 's' : ''}
           </p>
         </div>
@@ -64,9 +64,9 @@ export default async function AdminPage() {
         </Button>
       </div>
 
-      <Card>
-        <CardHeader>
-          <CardTitle className="text-base">All Members</CardTitle>
+      <Card className="rounded-xl border-zinc-200 shadow-sm overflow-hidden">
+        <CardHeader className="bg-zinc-50 border-b border-zinc-200 px-6 py-4">
+          <CardTitle className="text-sm font-semibold text-zinc-700 uppercase tracking-wide">All Members</CardTitle>
         </CardHeader>
         <CardContent className="p-0">
           <MemberTable members={members} showActions={true} />

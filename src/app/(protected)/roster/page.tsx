@@ -51,15 +51,15 @@ export default async function RosterPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-semibold">Team Roster</h1>
-        <p className="text-sm text-zinc-500 mt-1">
+        <h1 className="text-2xl font-bold text-zinc-900">Team Roster</h1>
+        <p className="text-sm text-zinc-500 mt-0.5">
           {members.length} active member{members.length !== 1 ? 's' : ''}
         </p>
       </div>
 
-      <Card>
-        <CardHeader>
-          <CardTitle className="text-base">Active Members</CardTitle>
+      <Card className="rounded-xl border-zinc-200 shadow-sm overflow-hidden">
+        <CardHeader className="bg-zinc-50 border-b border-zinc-200 px-6 py-4">
+          <CardTitle className="text-sm font-semibold text-zinc-700 uppercase tracking-wide">Active Members</CardTitle>
         </CardHeader>
         <CardContent className="p-0">
           <MemberTable members={members} showActions={showActions} />

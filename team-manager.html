@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bishop England Science Olympiad</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+    .tab-active { border-bottom: 2px solid #2563eb; color: #2563eb; font-weight: 600; }
+    .tab-inactive { border-bottom: 2px solid transparent; color: #6b7280; }
+    .tab-inactive:hover { color: #374151; }
+    .badge-coach { background: #dbeafe; color: #1d4ed8; }
+    .badge-captain { background: #ede9fe; color: #7c3aed; }
+    .badge-member { background: #f3f4f6; color: #374151; }
+    .log-study { border-left: 3px solid #2563eb; }
+    .log-practice { border-left: 3px solid #16a34a; }
+    .log-test { border-left: 3px solid #d97706; }
+  </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+
+  <!-- Header -->
+  <div class="bg-white border-b border-gray-200 px-4 py-3 flex items-center justify-between sticky top-0 z-10">
+    <div>
+      <h1 class="text-lg font-bold text-gray-900">Bishop England SO</h1>
+      <p class="text-xs text-gray-500">2026-2027 Season</p>
+    </div>
+    <div class="text-right">
+      <p class="text-xs text-gray-400" id="lastSaved"></p>
+    </div>
+  </div>
+
+  <!-- Tabs -->
+  <div class="bg-white border-b border-gray-200 flex px-4 gap-6 sticky top-[57px] z-10">
+    <button onclick="showTab('log')" id="tab-log" class="tab-active py-3 text-sm transition-colors">Log Work</button>
+    <button onclick="showTab('history')" id="tab-history" class="tab-inactive py-3 text-sm transition-colors">History</button>
+    <button onclick="showTab('team')" id="tab-team" class="tab-inactive py-3 text-sm transition-colors">Team</button>
+    <button onclick="showTab('events')" id="tab-events" class="tab-inactive py-3 text-sm transition-colors">Events</button>
+  </div>
+
+  <!-- TAB: Log Work -->
+  <div id="page-log" class="max-w-lg mx-auto p-4 space-y-4">
+    <h2 class="text-base font-semibold text-gray-800 mt-2">Log a Work Session</h2>
+
+    <div class="bg-white rounded-xl border border-gray-200 p-4 space-y-3">
+      <div>
+        <label class="block text-xs font-medium text-gray-600 mb-1">Member</label>
+        <select id="logMember" class="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm bg-white focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+          <option value="">Select member...</option>
+        </select>
+      </div>
+
+      <div>
+        <label class="block text-xs font-medium text-gray-600 mb-1">Event</label>
+        <select id="logEvent" class="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm bg-white focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+          <option value="">Select event...</option>
+        </select>
+      </div>
+
+      <div class="grid grid-cols-2 gap-3">
+        <div>
+          <label class="block text-xs font-medium text-gray-600 mb-1">Type</label>
+          <select id="logType" class="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm bg-white focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+            <option value="study">Study</option>
+            <option value="practice">Practice</option>
+            <option value="test">Test / Mock</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-gray-600 mb-1">Duration (min)</label>
+          <input type="number" id="logDuration" placeholder="60" min="1" max="999"
+            class="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+        </div>
+      </div>
+
+      <div>
+        <label class="block text-xs font-medium text-gray-600 mb-1">Date</label>
+        <input type="date" id="logDate"
+          class="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+      </div>
+
+      <div>
+        <label class="block text-xs font-medium text-gray-600 mb-1">Notes <span class="font-normal text-gray-400">(optional)</span></label>
+        <textarea id="logNotes" rows="2" placeholder="e.g. Reviewed mitosis chapter, practiced titration..."
+          class="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm resize-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"></textarea>
+      </div>
+
+      <button onclick="submitLog()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-2.5 rounded-lg text-sm transition-colors">
+        Save Entry
+      </button>
+    </div>
+
+    <div id="logSuccess" class="hidden bg-green-50 border border-green-200 text-green-800 text-sm px-4 py-3 rounded-lg">
+      Entry saved.
+    </div>
+  </div>
+
+  <!-- TAB: History -->
+  <div id="page-history" class="hidden max-w-2xl mx-auto p-4">
+    <div class="flex flex-col sm:flex-row gap-2 mt-2 mb-4">
+      <select id="filterMember" onchange="renderHistory()" class="border border-gray-200 rounded-lg px-3 py-2 text-sm bg-white flex-1 focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+        <option value="">All members</option>
+      </select>
+      <select id="filterEvent" onchange="renderHistory()" class="border border-gray-200 rounded-lg px-3 py-2 text-sm bg-white flex-1 focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+        <option value="">All events</option>
+      </select>
+    </div>
+    <p id="historyStats" class="mb-3 text-xs text-gray-500"></p>
+    <div id="historyList" class="space-y-2"></div>
+  </div>
+
+  <!-- TAB: Team -->
+  <div id="page-team" class="hidden max-w-lg mx-auto p-4">
+    <h2 class="text-base font-semibold text-gray-800 mt-2 mb-4">Team Roster</h2>
+
+    <div class="bg-white rounded-xl border border-gray-200 p-4 mb-4 space-y-3">
+      <p class="text-xs font-medium text-gray-500 uppercase tracking-wide">Add Member</p>
+      <div class="flex gap-2">
+        <input type="text" id="newMemberName" placeholder="Full name"
+          class="flex-1 border border-gray-200 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+        <select id="newMemberRole" class="border border-gray-200 rounded-lg px-3 py-2 text-sm bg-white focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+          <option value="member">Member</option>
+          <option value="captain">Captain</option>
+          <option value="coach">Coach</option>
+        </select>
+      </div>
+      <button onclick="addMember()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 rounded-lg text-sm transition-colors">
+        Add to Roster
+      </button>
+    </div>
+
+    <div id="rosterList" class="space-y-2"></div>
+  </div>
+
+  <!-- TAB: Events -->
+  <div id="page-events" class="hidden max-w-lg mx-auto p-4">
+    <h2 class="text-base font-semibold text-gray-800 mt-2 mb-4">Events</h2>
+
+    <div class="bg-white rounded-xl border border-gray-200 p-4 mb-4 space-y-3">
+      <p class="text-xs font-medium text-gray-500 uppercase tracking-wide">Add Custom Event</p>
+      <div class="flex gap-2">
+        <input type="text" id="newEventName" placeholder="Event name"
+          class="flex-1 border border-gray-200 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+        <button onclick="addEvent()" class="bg-blue-600 hover:bg-blue-700 text-white font-medium px-4 py-2 rounded-lg text-sm transition-colors">
+          Add
+        </button>
+      </div>
+    </div>
+
+    <div id="eventsList" class="space-y-1"></div>
+  </div>
+
+<script>
+// ─── Utilities ───────────────────────────────────────────────────────────────
+
+function esc(str) {
+  const d = document.createElement('div');
+  d.textContent = str == null ? '' : String(str);
+  return d.innerHTML;
+}
+
+// ─── Data ────────────────────────────────────────────────────────────────────
+
+const SO_EVENTS = [
+  "Anatomy & Physiology","Astronomy","Chemistry Lab","Codebusters",
+  "Disease Detectives","Dynamic Planet","Ecology","Electric Vehicle",
+  "Experimental Design","Flight","Forensics","Fossils",
+  "Geologic Mapping","Helicopter","It's About Time","Materials Science",
+  "Microbe Mission","Mission Possible","Optics","Ornithology",
+  "Ping Pong Parachute","Protein Modeling","Rapid Prototyping",
+  "Rocks & Minerals","Scrambler","Solar System","Tower","Wind Power",
+  "Write It Do It"
+];
+
+function load(key, def) {
+  try { return JSON.parse(localStorage.getItem(key)) || def; } catch { return def; }
+}
+function save(key, val) {
+  localStorage.setItem(key, JSON.stringify(val));
+  document.getElementById('lastSaved').textContent = 'Saved ' + new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
+}
+
+function getData() {
+  return {
+    members: load('be_members', []),
+    events: load('be_events', SO_EVENTS.map((n,i) => ({id:'e'+i, name:n, custom:false, archived:false}))),
+    logs: load('be_logs', [])
+  };
+}
+
+// ─── Tabs ────────────────────────────────────────────────────────────────────
+
+const TABS = ['log','history','team','events'];
+function showTab(t) {
+  TABS.forEach(id => {
+    document.getElementById('page-'+id).classList.toggle('hidden', id !== t);
+    document.getElementById('tab-'+id).className = id===t
+      ? 'tab-active py-3 text-sm transition-colors'
+      : 'tab-inactive py-3 text-sm transition-colors';
+  });
+  if (t==='log') populateLogDropdowns();
+  if (t==='history') renderHistory();
+  if (t==='team') renderRoster();
+  if (t==='events') renderEvents();
+}
+
+// ─── Log Work ────────────────────────────────────────────────────────────────
+
+function populateLogDropdowns() {
+  const {members, events} = getData();
+  const ms = document.getElementById('logMember');
+  const es = document.getElementById('logEvent');
+  const cur_m = ms.value, cur_e = es.value;
+
+  // Clear and rebuild options safely
+  ms.length = 0;
+  const mDefault = new Option('Select member...', '');
+  ms.add(mDefault);
+  members.filter(m=>!m.archived).forEach(m => ms.add(new Option(m.name, m.id)));
+
+  es.length = 0;
+  const eDefault = new Option('Select event...', '');
+  es.add(eDefault);
+  events.filter(e=>!e.archived).forEach(e => es.add(new Option(e.name, e.id)));
+
+  if (cur_m) ms.value = cur_m;
+  if (cur_e) es.value = cur_e;
+
+  if (!document.getElementById('logDate').value) {
+    document.getElementById('logDate').value = new Date().toISOString().split('T')[0];
+  }
+}
+
+function submitLog() {
+  const member = document.getElementById('logMember').value;
+  const event = document.getElementById('logEvent').value;
+  const type = document.getElementById('logType').value;
+  const duration = document.getElementById('logDuration').value;
+  const date = document.getElementById('logDate').value;
+  const notes = document.getElementById('logNotes').value.trim();
+
+  if (!member || !event || !duration || !date) {
+    alert('Please fill in member, event, duration, and date.');
+    return;
+  }
+
+  const {logs} = getData();
+  logs.push({ id: 'l'+Date.now(), memberId: member, eventId: event, type, duration: parseInt(duration), date, notes, loggedAt: Date.now() });
+  save('be_logs', logs);
+
+  document.getElementById('logDuration').value = '';
+  document.getElementById('logNotes').value = '';
+  document.getElementById('logMember').value = '';
+  document.getElementById('logEvent').value = '';
+
+  const msg = document.getElementById('logSuccess');
+  msg.classList.remove('hidden');
+  setTimeout(() => msg.classList.add('hidden'), 2500);
+}
+
+// ─── History ─────────────────────────────────────────────────────────────────
+
+function renderHistory() {
+  const {members, events, logs} = getData();
+
+  const fm = document.getElementById('filterMember');
+  const fe = document.getElementById('filterEvent');
+  const curM = fm.value, curE = fe.value;
+
+  fm.length = 0; fm.add(new Option('All members', ''));
+  members.forEach(m => fm.add(new Option(m.name, m.id)));
+  fm.value = curM;
+
+  fe.length = 0; fe.add(new Option('All events', ''));
+  events.forEach(e => fe.add(new Option(e.name, e.id)));
+  fe.value = curE;
+
+  let filtered = [...logs].sort((a,b) => b.loggedAt - a.loggedAt);
+  if (fm.value) filtered = filtered.filter(l => l.memberId === fm.value);
+  if (fe.value) filtered = filtered.filter(l => l.eventId === fe.value);
+
+  const totalMin = filtered.reduce((s,l) => s + l.duration, 0);
+  document.getElementById('historyStats').textContent =
+    filtered.length + ' entries · ' + Math.round(totalMin/60*10)/10 + ' hrs total';
+
+  const memberMap = Object.fromEntries(members.map(m => [m.id, m.name]));
+  const eventMap = Object.fromEntries(events.map(e => [e.id, e.name]));
+
+  const list = document.getElementById('historyList');
+  list.replaceChildren();
+
+  if (filtered.length === 0) {
+    const empty = document.createElement('p');
+    empty.className = 'text-sm text-gray-400 text-center py-8';
+    empty.textContent = 'No entries yet.';
+    list.appendChild(empty);
+    return;
+  }
+
+  const typeLabel = {study:'Study', practice:'Practice', test:'Test'};
+  const typeClass = {study:'log-study', practice:'log-practice', test:'log-test'};
+  const typeBadge = {study:'bg-blue-50 text-blue-700', practice:'bg-green-50 text-green-700', test:'bg-amber-50 text-amber-700'};
+
+  filtered.forEach(l => {
+    const row = document.createElement('div');
+    row.className = `bg-white rounded-lg border border-gray-200 px-4 py-3 ${typeClass[l.type]} flex items-start justify-between gap-2`;
+
+    const info = document.createElement('div');
+    info.className = 'min-w-0 flex-1';
+
+    const top = document.createElement('div');
+    top.className = 'flex items-center gap-2 flex-wrap';
+
+    const nameSpan = document.createElement('span');
+    nameSpan.className = 'font-medium text-sm text-gray-900';
+    nameSpan.textContent = memberMap[l.memberId] || 'Unknown';
+
+    const badge = document.createElement('span');
+    badge.className = `text-xs px-2 py-0.5 rounded-full font-medium ${typeBadge[l.type]}`;
+    badge.textContent = typeLabel[l.type] || l.type;
+
+    const dur = document.createElement('span');
+    dur.className = 'text-xs text-gray-500';
+    dur.textContent = l.duration + ' min';
+
+    top.append(nameSpan, badge, dur);
+
+    const eventLine = document.createElement('div');
+    eventLine.className = 'text-xs text-gray-600 mt-0.5 truncate';
+    eventLine.textContent = eventMap[l.eventId] || 'Unknown event';
+
+    info.append(top, eventLine);
+
+    if (l.notes) {
+      const notes = document.createElement('div');
+      notes.className = 'text-xs text-gray-400 mt-1 italic';
+      notes.textContent = l.notes;
+      info.appendChild(notes);
+    }
+
+    const dateLine = document.createElement('div');
+    dateLine.className = 'text-xs text-gray-300 mt-0.5';
+    dateLine.textContent = formatDate(l.date);
+    info.appendChild(dateLine);
+
+    const del = document.createElement('button');
+    del.className = 'text-gray-300 hover:text-red-500 flex-shrink-0 text-lg leading-none mt-0.5';
+    del.textContent = '×';
+    del.title = 'Delete';
+    del.addEventListener('click', () => deleteLog(l.id));
+
+    row.append(info, del);
+    list.appendChild(row);
+  });
+}
+
+function deleteLog(id) {
+  if (!confirm('Delete this entry?')) return;
+  const {logs} = getData();
+  save('be_logs', logs.filter(l => l.id !== id));
+  renderHistory();
+}
+
+function formatDate(d) {
+  if (!d) return '';
+  const [y,m,day] = d.split('-');
+  const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  return months[parseInt(m)-1] + ' ' + parseInt(day) + ', ' + y;
+}
+
+// ─── Team ─────────────────────────────────────────────────────────────────────
+
+function addMember() {
+  const name = document.getElementById('newMemberName').value.trim();
+  const role = document.getElementById('newMemberRole').value;
+  if (!name) return;
+
+  const {members} = getData();
+  members.push({ id: 'm'+Date.now(), name, role, archived: false });
+  save('be_members', members);
+  document.getElementById('newMemberName').value = '';
+  renderRoster();
+}
+
+function renderRoster() {
+  const {members, logs} = getData();
+  const logCounts = {};
+  logs.forEach(l => { logCounts[l.memberId] = (logCounts[l.memberId]||0)+1; });
+
+  const roleClass = {coach:'badge-coach', captain:'badge-captain', member:'badge-member'};
+  const order = {coach:0, captain:1, member:2};
+  const sorted = [...members].sort((a,b) => order[a.role]-order[b.role] || a.name.localeCompare(b.name));
+
+  const list = document.getElementById('rosterList');
+  list.replaceChildren();
+
+  if (sorted.length === 0) {
+    const empty = document.createElement('p');
+    empty.className = 'text-sm text-gray-400 text-center py-8';
+    empty.textContent = 'No members yet. Add someone above.';
+    list.appendChild(empty);
+    return;
+  }
+
+  sorted.forEach(m => {
+    const row = document.createElement('div');
+    row.className = `bg-white rounded-lg border border-gray-200 px-4 py-3 flex items-center justify-between${m.archived?' opacity-50':''}`;
+
+    const left = document.createElement('div');
+
+    const nameSpan = document.createElement('span');
+    nameSpan.className = 'font-medium text-sm text-gray-900';
+    nameSpan.textContent = m.name;
+
+    const roleBadge = document.createElement('span');
+    roleBadge.className = `ml-2 text-xs px-2 py-0.5 rounded-full font-medium ${roleClass[m.role]}`;
+    roleBadge.textContent = m.role;
+
+    const entryCount = document.createElement('p');
+    entryCount.className = 'text-xs text-gray-400 mt-0.5';
+    entryCount.textContent = (logCounts[m.id]||0) + ' entries';
+
+    left.append(nameSpan, roleBadge, entryCount);
+
+    const right = document.createElement('div');
+    right.className = 'flex gap-2 items-center';
+
+    const roleSelect = document.createElement('select');
+    roleSelect.className = 'text-xs border border-gray-200 rounded px-2 py-1 bg-white';
+    ['member','captain','coach'].forEach(r => {
+      const opt = new Option(r.charAt(0).toUpperCase()+r.slice(1), r);
+      if (r === m.role) opt.selected = true;
+      roleSelect.add(opt);
+    });
+    roleSelect.addEventListener('change', () => changeRole(m.id, roleSelect.value));
+
+    const del = document.createElement('button');
+    del.className = 'text-gray-300 hover:text-red-500 text-lg leading-none';
+    del.textContent = '×';
+    del.title = 'Remove';
+    del.addEventListener('click', () => removeMember(m.id));
+
+    right.append(roleSelect, del);
+    row.append(left, right);
+    list.appendChild(row);
+  });
+}
+
+function changeRole(id, role) {
+  const {members} = getData();
+  const m = members.find(m => m.id===id);
+  if (m) { m.role = role; save('be_members', members); renderRoster(); }
+}
+
+function removeMember(id) {
+  if (!confirm('Remove this member? Their log entries will remain.')) return;
+  const {members} = getData();
+  save('be_members', members.filter(m => m.id!==id));
+  renderRoster();
+}
+
+// ─── Events ──────────────────────────────────────────────────────────────────
+
+function addEvent() {
+  const name = document.getElementById('newEventName').value.trim();
+  if (!name) return;
+
+  const {events} = getData();
+  events.push({ id: 'e'+Date.now(), name, custom: true, archived: false });
+  save('be_events', events);
+  document.getElementById('newEventName').value = '';
+  renderEvents();
+}
+
+function renderEvents() {
+  const {events} = getData();
+  const active = events.filter(e => !e.archived);
+  const archived = events.filter(e => e.archived);
+  const list = document.getElementById('eventsList');
+  list.replaceChildren();
+
+  active.forEach(e => {
+    const row = document.createElement('div');
+    row.className = 'bg-white rounded-lg border border-gray-200 px-4 py-2.5 flex items-center justify-between';
+
+    const label = document.createElement('span');
+    label.className = 'text-sm text-gray-800';
+    label.textContent = e.name;
+
+    if (e.custom) {
+      const tag = document.createElement('span');
+      tag.className = 'ml-2 text-xs text-gray-400';
+      tag.textContent = 'custom';
+      label.appendChild(tag);
+    }
+
+    const archiveBtn = document.createElement('button');
+    archiveBtn.className = 'text-xs text-gray-300 hover:text-gray-500 ml-2';
+    archiveBtn.textContent = 'Archive';
+    archiveBtn.addEventListener('click', () => archiveEvent(e.id));
+
+    row.append(label, archiveBtn);
+    list.appendChild(row);
+  });
+
+  if (archived.length > 0) {
+    const label = document.createElement('p');
+    label.className = 'text-xs text-gray-400 mt-4 mb-1 px-1';
+    label.textContent = 'Archived';
+    list.appendChild(label);
+
+    archived.forEach(e => {
+      const row = document.createElement('div');
+      row.className = 'bg-white rounded-lg border border-gray-200 px-4 py-2.5 flex items-center justify-between opacity-40';
+
+      const label = document.createElement('span');
+      label.className = 'text-sm text-gray-600';
+      label.textContent = e.name;
+
+      const restore = document.createElement('button');
+      restore.className = 'text-xs text-gray-400 hover:text-gray-600';
+      restore.textContent = 'Restore';
+      restore.addEventListener('click', () => unarchiveEvent(e.id));
+
+      row.append(label, restore);
+      list.appendChild(row);
+    });
+  }
+}
+
+function archiveEvent(id) {
+  const {events} = getData();
+  const e = events.find(e => e.id===id);
+  if (e) { e.archived = true; save('be_events', events); renderEvents(); }
+}
+
+function unarchiveEvent(id) {
+  const {events} = getData();
+  const e = events.find(e => e.id===id);
+  if (e) { e.archived = false; save('be_events', events); renderEvents(); }
+}
+
+// ─── Init ─────────────────────────────────────────────────────────────────────
+
+if (!localStorage.getItem('be_events')) {
+  save('be_events', SO_EVENTS.map((n,i) => ({id:'e'+i, name:n, custom:false, archived:false})));
+}
+
+populateLogDropdowns();
+</script>
+</body>
+</html>
